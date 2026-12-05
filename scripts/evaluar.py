@@ -7,22 +7,30 @@ from ialab.llm import OllamaLLM
 from ialab.rag import RAGPipeline
 from ialab.vectorstore import NumpyVectorStore
 
-# Uso: python scripts\evaluar.py <carpeta_indice> <archivo_preguntas>
+# Uso: python scripts\evaluar.py <carpeta_indice> <archivo_preguntas> <modelo> <num_ctx>
 indice = sys.argv[1] if len(sys.argv) > 1 else "data/index/reportes"
 archivo = sys.argv[2] if len(sys.argv) > 2 else "data/eval/reportes.json"
+modelo = sys.argv[3] if len(sys.argv) > 3 else "qwen2.5:7b"
+num_ctx = int(sys.argv[4]) if len(sys.argv) > 4 else 8192
 
 rag = RAGPipeline(
     embedder=OllamaEmbedder(),
     store=NumpyVectorStore.load(indice),
-    llm=OllamaLLM(),
+    llm=OllamaLLM(model=modelo, num_ctx=num_ctx),
 )
+print(f"Índice: {indice}  |  Modelo: {rag.llm.model}  |  Contexto: {num_ctx}\n")
+
 casos = json.loads(Path(archivo).read_text(encoding="utf-8"))
 
 aciertos_r = total_r = aciertos_g = 0
 for n, caso in enumerate(casos, start=1):
-    respuesta, fuentes = rag.ask(caso["pregunta"])
+    # Preguntar al RAG; si Ollama falla, se anota el error y se sigue
+    try:
+        respuesta, fuentes = rag.ask(caso["pregunta"])
+    except Exception as error:
+        respuesta, fuentes = f"ERROR: {error}", []
 
-    # R: ¿la página correcta estaba entre las fuentes recuperadas?
+    # R: ¿algún fragmento recuperado contiene el dato esperado?
     hits = rag.retrieve(caso["pregunta"])
     if caso["fuente"]:
         total_r += 1
@@ -31,7 +39,7 @@ for n, caso in enumerate(casos, start=1):
         aciertos_r += r_ok
         marca_r = "✅" if r_ok else "❌"
     else:
-        marca_r = "—"  # pregunta trampa: no hay página correcta
+        marca_r = "—"  # pregunta trampa: no hay dato correcto
 
     # G: ¿la respuesta contiene alguno de los textos esperados?
     g_ok = any(e.lower() in respuesta.lower() for e in caso["esperada"])

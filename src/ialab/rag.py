@@ -4,7 +4,12 @@ SYSTEM_PROMPT = (
     "1. Cita la fuente de cada dato con su número entre corchetes, por ejemplo [1].\n"
     "2. Si la respuesta no está en el contexto, responde: "
     "'No encontré esa información en los documentos.'\n"
-    "3. No inventes cifras. Responde en español, de forma clara y breve."
+    "3. No inventes cifras. Responde en español, de forma clara y breve.\n"
+    "4. Las tablas financieras suelen tener varios grupos de columnas por periodo "
+    "(por ejemplo, un acumulado del año y un trimestre), cada uno con su año actual, "
+    "año anterior y variación. Antes de dar una cifra, identifica en el encabezado "
+    "qué grupo de columnas corresponde al periodo de la pregunta y toma el número "
+    "de esa posición. Menciona el periodo en tu respuesta."
 )
 
 

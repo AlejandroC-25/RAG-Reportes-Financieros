@@ -11,10 +11,11 @@ from ialab.vectorstore import NumpyVectorStore
 # Uso: python scripts\indexar.py <carpeta_documentos> <carpeta_indice>
 carpeta = sys.argv[1] if len(sys.argv) > 1 else "data/docs"
 destino = sys.argv[2] if len(sys.argv) > 2 else "data/index"
+tamano = int(sys.argv[3]) if len(sys.argv) > 3 else 800
 
 inicio = time.time()
 docs = load_folder(carpeta)
-chunks = chunk_documents(docs, size=800, overlap=150)
+chunks = chunk_documents(docs, size=tamano, overlap=150)
 print(f"{len(docs)} páginas  →  {len(chunks)} fragmentos")
 
 # Embeddings en lotes de 32, para no saturar a Ollama y ver el avance
