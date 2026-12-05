@@ -23,5 +23,30 @@
     "pregunta": "¿Cuántos empleados tiene Tesla en México?",
     "esperada": ["no encontré"],
     "fuente": null
+  },
+  {
+    "pregunta": "Cuanto aumentaron las ventas netas en el segundo trimestre?",
+    "esperada": ["DATO"],
+    "fuente": "arca_2t26.pdf p.0"
+  },
+  {
+    "pregunta": "por que disminuyeron las ventas netas en el segundo trimestre?",
+    "esperada": ["PALABRA CLAVE"],
+    "fuente": "arca_2t26.pdf p.0"
+  },
+  {
+    "pregunta": "cual fue el porcentaje de ventas netas en la region de Norteamérica?",
+    "esperada": ["DATO"],
+    "fuente": "bimbo_informe_2025.pdf p.0"
+  },
+  {
+    "pregunta": "¿A que se refieren con la palabra nutricion positiva?",
+    "esperada": ["PALABRA CLAVE"],
+    "fuente": "bimbo_informe_2025.pdf p.0"
+  },
+  {
+    "pregunta": "¿Cuánto fueron las ventas de Grupo Bimbo en el tercer trimestre de 2026?",
+    "esperada": ["no encontré"],
+    "fuente": null
   }
 ]
