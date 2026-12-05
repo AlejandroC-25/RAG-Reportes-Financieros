@@ -1,0 +1,27 @@
+[
+  {
+    "pregunta": "¿Cuánto fueron las ventas de Cemex en México en el tercer trimestre de 2026?",
+    "esperada": ["1,299"],
+    "fuente": "cemex_3t26.pdf p.3"
+  },
+  {
+    "pregunta": "¿Cuánto fueron las ventas de Cemex en México de enero a septiembre de 2026?",
+    "esperada": ["3,866"],
+    "fuente": "cemex_3t26.pdf p.3"
+  },
+  {
+    "pregunta": "¿Cuál fue el margen de flujo de operación de Cemex en Estados Unidos en el tercer trimestre de 2026?",
+    "esperada": ["18.9"],
+    "fuente": "cemex_3t26.pdf p.3"
+  },
+  {
+    "pregunta": "¿Por qué bajó el flujo de operación de Cemex en Estados Unidos?",
+    "esperada": ["interrupción"],
+    "fuente": "cemex_3t26.pdf p.3"
+  },
+  {
+    "pregunta": "¿Cuántos empleados tiene Tesla en México?",
+    "esperada": ["no encontré"],
+    "fuente": null
+  }
+]

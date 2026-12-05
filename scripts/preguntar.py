@@ -1,3 +1,4 @@
+import sys
 from ialab.embeddings import OllamaEmbedder
 from ialab.llm import OllamaLLM
 from ialab.rag import RAGPipeline
@@ -6,7 +7,7 @@ from ialab.vectorstore import NumpyVectorStore
 # Carga el índice que creaste en el Paso 5 (no recalcula embeddings)
 rag = RAGPipeline(
     embedder=OllamaEmbedder(),
-    store=NumpyVectorStore.load("data/index"),
+    store=NumpyVectorStore.load(sys.argv[1] if len(sys.argv) > 1 else "data/index"),
     llm=OllamaLLM(),
 )
 
