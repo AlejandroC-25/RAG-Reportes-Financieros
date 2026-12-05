@@ -1,0 +1,25 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+
+# Metadatos de instalación
+*.egg-info/
+build/
+dist/
+
+# Variables de entorno
+.env
+!.env.example
+
+# Índice vectorial generado
+data/index/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
