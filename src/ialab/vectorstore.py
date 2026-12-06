@@ -22,11 +22,17 @@ class NumpyVectorStore:
             self.vectors = np.vstack([self.vectors, vectors])
         self.chunks.extend(chunks)
 
-    def search(self, query_vector, k=4):
-        """Devuelve los k fragmentos más parecidos a la pregunta, con su similitud."""
-        scores = self.vectors @ query_vector   # similitud contra TODOS los fragmentos
-        top = np.argsort(-scores)[:k]          # índices de los k más altos
-        return [(self.chunks[i], float(scores[i])) for i in top]
+    def search(self, query_vector, k=4, source_prefix=None):
+        """Devuelve los k fragmentos más parecidos. Si hay source_prefix, solo busca en esos documentos."""
+        scores = self.vectors @ query_vector
+
+        if source_prefix:
+            # Los fragmentos de otros documentos quedan con -infinito: nunca ganan
+            mask = np.array([c.source.startswith(source_prefix) for c in self.chunks])
+            scores = np.where(mask, scores, -np.inf)
+
+        top = np.argsort(-scores)[:k]
+        return [(self.chunks[i], float(scores[i])) for i in top if np.isfinite(scores[i])]
 
     def save(self, folder):
         """Guarda el índice en disco, para no recalcular embeddings cada vez."""

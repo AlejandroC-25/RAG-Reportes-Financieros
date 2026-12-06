@@ -1,3 +1,5 @@
+import re
+
 SYSTEM_PROMPT = (
     "Eres un analista que responde preguntas usando ÚNICAMENTE el contexto proporcionado.\n"
     "Reglas:\n"
@@ -21,11 +23,23 @@ class RAGPipeline:
         self.store = store
         self.llm = llm
         self.k = k
+        # Empresas conocidas: lo que va antes del primer "_" en el nombre de cada archivo
+        self.companies = sorted({c.source.split("_")[0].lower() for c in store.chunks})
+
+    def detect_company(self, question):
+        """Devuelve la empresa mencionada en la pregunta, o None si no menciona ninguna."""
+        q = question.lower()
+        for name in self.companies:
+            # \b = palabra completa: así "arca" no coincide dentro de "marca"
+            if re.search(rf"\b{re.escape(name)}\b", q):
+                return name
+        return None
 
     def retrieve(self, question):
-        """R: los k fragmentos más parecidos a la pregunta."""
+        """R: los k fragmentos más parecidos, filtrando por empresa si se menciona."""
         query_vector = self.embedder.embed([question])[0]
-        return self.store.search(query_vector, self.k)
+        company = self.detect_company(question)
+        return self.store.search(query_vector, self.k, source_prefix=company)
 
     def build_prompt(self, question, hits):
         """A: arma el prompt con los fragmentos numerados."""
