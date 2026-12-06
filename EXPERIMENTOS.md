@@ -9,6 +9,8 @@ R = el dato correcto llegó al modelo. G = la respuesta contiene el dato correct
 | 1 | Un fragmento por página + contexto de 8k | qwen2.5:7b | 4/4 | 3/5 | Arregla el país y la recuperación; quedan errores de columna |
 | 2 | Regla en el prompt para leer columnas | qwen2.5:7b | 4/4 | 3/5 | Sin efecto: el modelo sigue la regla pero lee mal la fila |
 | 3 | Modelo más grande | qwen2.5:14b | 4/4 | 4/5* | Arregla la pregunta 1, no la 3. Inestable en 8 GB de VRAM (errores 500) |
+| 5 | Filtro por empresa (detectada en la pregunta, según el nombre del archivo) | qwen2.5:7b | 5/8 | 5/10 | Resuelve la mezcla de empresas (pregunta 10) sin afectar las demás |
+| 6 | Set corregido: 11 preguntas (Cemex, Arca, Bimbo) | qwen2.5:7b | 6/8 | 7/11 | Arca distingue trimestre vs. semestre cuando el periodo está en el texto: el problema de Cemex es el formato de tabla |
 
 *Mejor caso combinando corridas; descartado por inestabilidad.
 
