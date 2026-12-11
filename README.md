@@ -122,5 +122,4 @@ python scripts/evaluar.py data/index/reportes_pag
 
 ## Autor
 
-**TU NOMBRE** — Maestría en Inteligencia Artificial Aplicada, Tecnológico de Monterrey.
-[LinkedIn](TU_LINK) · [Portafolio](TU_LINK)
+Alejandro Cena — Maestría en Inteligencia Artificial Aplicada, Tecnológico de Monterrey.
