@@ -24,3 +24,8 @@ Siguiente hipótesis: transformarlas en texto explícito al indexar.
 - Datos que solo aparecen en gráficas: no se extraen del PDF.
 - Normalización Unicode de acentos en el texto extraído.
 - Menú lateral repetido en cada página del informe de Bimbo (ruido).
+
+
+- Preguntas comparativas entre empresas: una sola búsqueda trae fragmentos de una sola empresa
+  (ej. "¿qué empresa tuvo mayor margen?" comparó regiones de Cemex). Solución futura:
+  descomponer la pregunta en una búsqueda por empresa.
