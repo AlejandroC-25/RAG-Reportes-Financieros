@@ -113,13 +113,6 @@ python scripts/evaluar.py data/index/reportes_pag
 └── EXPERIMENTOS.md        Registro de experimentos
 ```
 
-## Próximos pasos
-
-- Transformar las tablas en texto explícito al indexar.
-- Descomponer preguntas comparativas en una búsqueda por empresa (el primer paso hacia un agente).
-- Normalización Unicode y limpieza de texto repetido (menús y encabezados).
-- Comparar el modelo local contra un modelo por API.
-
 ## Autor
 
 Alejandro Cena — Maestría en Inteligencia Artificial Aplicada, Tecnológico de Monterrey.
